@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="张子坤的个人介绍网页">
+    <meta name="keywords" content="张子坤, 个人介绍, Python, 人工智能">
+    <meta name="author" content="张子坤">
+    <title>张子坤 - 个人介绍</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .typing-effect {
+            border-right: 2px solid #667eea;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent }
+            51%, 100% { border-color: #8d9de3 }
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- 主容器 -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full">
+            <!-- 主卡片 -->
+            <div class="glass-effect rounded-3xl p-8 md:p-12 animate-fade-in shadow-2xl">
+                <!-- 头像区域 -->
+                <div class="text-center mb-8">
+                    <div class="relative inline-block">
+                        <div class="w-32 h-32 mx-auto bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white text-4xl font-bold shadow-lg animate-float">
+                            张
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-green-400 rounded-full border-4 border-white animate-pulse-slow"></div>
+                    </div>
+                </div>
+                
+                <!-- 主标题 -->
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 animate-slide-up">
+                        你好，我是 <span class="gradient-text">张子坤</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-200 typing-effect" id="subtitle">
+                        很高兴认识大家
+                    </p>
+                </div>
+                
+                <!-- 信息卡片网格 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- 基本信息卡片 -->
+                    <div class="glass-effect rounded-2xl p-6 hover-scale">
+                        <div class="flex items-center mb-4">
+                            <div class="w-3 h-3 bg-blue-400 rounded-full mr-3 animate-pulse"></div>
+                            <h3 class="text-xl font-semibold text-white">基本信息</h3>
+                        </div>
+                        <div class="space-y-3 text-gray-200">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>来自 <strong>柳州</strong></span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h2zM8 5a1 1 0 011-1h2a1 1 0 011 1v1H8V5z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>目前从事 <strong>上学</strong> 工作</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>性格 <strong>未知</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 兴趣爱好卡片 -->
+                    <div class="glass-effect rounded-2xl p-6 hover-scale">
+                        <div class="flex items-center mb-4">
+                            <div class="w-3 h-3 bg-pink-400 rounded-full mr-3 animate-pulse"></div>
+                            <h3 class="text-xl font-semibold text-white">兴趣爱好</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center group">
+                                <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-red-500 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                    🤖
+                                </div>
+                                <span class="text-gray-200 group-hover:text-white transition-colors">人机智障</span>
+                            </div>
+                            <div class="flex items-center group">
+                                <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                    🐍
+                                </div>
+                                <span class="text-gray-200 group-hover:text-white transition-colors">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 技能标签 -->
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-semibold text-white mb-6">技能标签</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-medium hover:bg-blue-600 transition-colors cursor-pointer">
+                            Python开发
+                        </span>
+                        <span class="px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-medium hover:bg-purple-600 transition-colors cursor-pointer">
+                            人工智能
+                        </span>
+                        <span class="px-4 py-2 bg-green-500 text-white rounded-full text-sm font-medium hover:bg-green-600 transition-colors cursor-pointer">
+                            学习者
+                        </span>
+                        <span class="px-4 py-2 bg-pink-500 text-white rounded-full text-sm font-medium hover:bg-pink-600 transition-colors cursor-pointer">
+                            探索者
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div class="text-center">
+                    <button id="contactBtn" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        联系我
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 下载按钮 -->
+            <div class="text-center mt-8">
+                <button id="downloadBtn" class="glass-effect text-white font-semibold py-3 px-6 rounded-full hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                    📥 下载此页面
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 背景装饰 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 打字机效果
+            const subtitle = document.getElementById('subtitle');
+            const text = '很高兴认识大家';
+            let i = 0;
+            
+            subtitle.textContent = '';
+            const typeWriter = () => {
+                if (i < text.length) {
+                    subtitle.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            setTimeout(typeWriter, 1000);
+            
+            // 联系按钮点击事件
+            document.getElementById('contactBtn').addEventListener('click', function() {
+                alert('感谢您的关注！您可以通过邮件或其他方式联系我。');
+            });
+            
+            // 下载功能
+            document.getElementById('downloadBtn').addEventListener('click', function() {
+                const htmlContent = document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '张子坤-个人介绍.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            // 鼠标跟随效果
+            document.addEventListener('mousemove', function(e) {
+                const cursor = document.createElement('div');
+                cursor.className = 'absolute w-2 h-2 bg-white rounded-full opacity-50 pointer-events-none z-50';
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                document.body.appendChild(cursor);
+                
+                setTimeout(() => {
+                    cursor.remove();
+                }, 1000);
+            });
+            
+            // 滚动视差效果
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.glass-effect');
+                const speed = scrolled * 0.5;
+                parallax.style.transform = 'translateY(' + speed + 'px)';
+            });
+            
+            console.log('张子坤的个人介绍页面已加载完成！');
+        });
+        
+        // 技能标签点击效果
+        document.querySelectorAll('.cursor-pointer').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+        
+        // 响应式处理
+        function handleResize() {
+            const width = window.innerWidth;
+            console.log('当前窗口宽度:', width);
+            
+            if (width < 768) {
+                document.querySelector('.glass-effect').classList.add('mx-4');
+            } else {
+                document.querySelector('.glass-effect').classList.remove('mx-4');
+            }
+        }
+        
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</body>
+</html>
